@@ -21,12 +21,17 @@ jobs:
           cp -r DirtOPTrades_BP DirtOPTrades_RP package/
           cd package
           zip -r ../DirtOPTrades.mcaddon DirtOPTrades_BP DirtOPTrades_RP
-      - name: Upload folders and Minecraft add-on
+      - name: Upload separate folders for Trinity Launcher
         uses: actions/upload-artifact@v4
         with:
           name: DirtOPTrades-Trinity-folders
           path: |
             package/DirtOPTrades_BP/
             package/DirtOPTrades_RP/
-            DirtOPTrades.mcaddon
+          if-no-files-found: error
+      - name: Upload Minecraft add-on file
+        uses: actions/upload-artifact@v4
+        with:
+          name: DirtOPTrades-mcaddon
+          path: DirtOPTrades.mcaddon
           if-no-files-found: error
