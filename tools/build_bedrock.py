@@ -249,6 +249,7 @@ for profession in professions:
     "força com espada, pressa com picareta, respiração aquática com capacete, resistência com peitoral, "
     "velocidade com calças e queda lenta/salto com botas. Fortuna extra não é simulada; "
     "os níveis de encantamento acima do máximo vanilla continuam indisponíveis. "
+    "O módulo Script API pode afetar conquistas; teste primeiro em uma cópia do mundo. "
     "Teste com villagers novos: os que já tinham ofertas podem manter as trocas antigas. "
     "Em Bedrock 26.52 ou mais recente, metadata product_type=addon pode manter conquistas em addons externos. "
     "Mundos que ja tiveram conquistas desativadas podem precisar de um mundo novo; o jogo nao reativa isso automaticamente.\\n",
