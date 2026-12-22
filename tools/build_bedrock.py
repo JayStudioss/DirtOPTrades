@@ -193,16 +193,18 @@ for profession in professions:
     json.loads(path.read_text(encoding="utf-8"))
 
 (BP / "README.txt").write_text(
-    "DirtOPTrades BP — Minecraft Bedrock\n\n"
-    "Ative este Behavior Pack nas configurações do mundo.\n"
-    "Cada villager oferece 8 trocas por nível: 1 terra por itens OP. "
-    "As trocas ficam disponíveis sem esgotar.\n"
-    "As ofertas são liberadas conforme o villager sobe de nível.\n"
-    "O livro encantado usa enchant_with_levels (nível 80–120, tesouros habilitados); "
-    "os encantamentos são aleatórios e isso não garante Fortuna X ou Durabilidade XII.\n"
-    "Teste com villagers novos: os que já tinham ofertas podem manter as trocas antigas.\n"
-    "Em Bedrock 26.52 ou mais recente, metadata product_type=addon pode manter conquistas em addons externos.\n"
-    "Mundos que ja tiveram conquistas desativadas podem precisar de um mundo novo; o jogo nao reativa isso automaticamente.\n",
+    "DirtOPTrades BP — Minecraft Bedrock\\n\\n"
+    "Ative este Behavior Pack nas configurações do mundo.\\n"
+    "Cada villager oferece itens por níveis: 1 terra por item. "
+    "As trocas ficam disponíveis sem esgotar e dão 10 XP ao villager. "
+    "Os níveis seguintes exigem 10, 70, 150 e 250 XP acumulados. "
+    "Inclui livros de Fortuna III, Afiação V, Durabilidade III e Respiração III, "
+    "além de equipamentos de Netherite com encantamentos no máximo vanilla. "
+    "Fortuna X, Afiação XII, Durabilidade XIII e Respiração X não são possíveis "
+    "por trade tables vanilla: os níveis máximos são fixos no Bedrock. "
+    "Teste com villagers novos: os que já tinham ofertas podem manter as trocas antigas. "
+    "Em Bedrock 26.52 ou mais recente, metadata product_type=addon pode manter conquistas em addons externos. "
+    "Mundos que ja tiveram conquistas desativadas podem precisar de um mundo novo; o jogo nao reativa isso automaticamente.\\n",
     encoding="utf-8",
 )
 (RP / "README.txt").write_text(
