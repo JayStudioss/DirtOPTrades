@@ -73,7 +73,7 @@ tier_trades = [
         ("minecraft:elytra", 1), ("minecraft:shulker_box", 16),
         ("minecraft:trident", 1), ("minecraft:mace", 1),
         ("minecraft:wind_charge", 64), ("minecraft:breeze_rod", 32),
-        ("minecraft: enchanted_book", 1), ("minecraft:ominous_trial_key", 16),
+        ("minecraft:enchanted_book", 1), ("minecraft:ominous_trial_key", 16),
     ],
     # Nivel 4: itens de estruturas e progressao avancada.
     [
