@@ -14,14 +14,19 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Generate behavior pack and mcaddon
+      - name: Generate behavior pack, resource pack, and mcaddon
         run: |
           python3 tools/build_bedrock.py
-          cd DirtOPTrades_BP
-          zip -r ../DirtOPTrades.mcaddon .
-      - name: Upload Minecraft add-on
+          mkdir -p package
+          cp -r DirtOPTrades_BP DirtOPTrades_RP package/
+          cd package
+          zip -r ../DirtOPTrades.mcaddon DirtOPTrades_BP DirtOPTrades_RP
+      - name: Upload folders and Minecraft add-on
         uses: actions/upload-artifact@v4
         with:
-          name: DirtOPTrades-mcaddon
-          path: DirtOPTrades.mcaddon
+          name: DirtOPTrades-Trinity-folders
+          path: |
+            package/DirtOPTrades_BP/
+            package/DirtOPTrades_RP/
+            DirtOPTrades.mcaddon
           if-no-files-found: error
