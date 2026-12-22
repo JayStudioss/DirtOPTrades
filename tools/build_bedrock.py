@@ -15,7 +15,7 @@ def stable_uuid(name):
     return str(uuid.uuid5(uuid.NAMESPACE_DNS, "jaystudioss.dirtoptrades." + name))
 
 
-PACK_VERSION = [1, 0, 2]
+PACK_VERSION = [1, 0, 3]
 MIN_ENGINE_VERSION = [1, 21, 0]
 
 bp_manifest = {
@@ -54,11 +54,36 @@ rp_manifest = {
 (RP / "manifest.json").write_text(json.dumps(rp_manifest, indent=2), encoding="utf-8")
 
 tier_trades = [
-    [("minecraft:diamond", 64), ("minecraft:emerald", 64), ("minecraft:gold_ingot", 64)],
-    [("minecraft:netherite_ingot", 1), ("minecraft:enchanted_golden_apple", 16), ("minecraft:totem_of_undying", 4)],
-    [("minecraft:elytra", 1), ("minecraft:shulker_box", 16), ("minecraft:trident", 1)],
-    [("minecraft:beacon", 4), ("minecraft:dragon_egg", 1), ("minecraft:nether_star", 16)],
-    [("minecraft:enchanted_book", 1), ("minecraft:netherite_block", 16), ("minecraft:diamond_block", 64)],
+    # Nivel 1: recursos valiosos e materiais de construcao.
+    [
+        ("minecraft:diamond", 64), ("minecraft:emerald", 64),
+        ("minecraft:gold_ingot", 64), ("minecraft:iron_block", 32),
+        ("minecraft:lapis_lazuli", 64), ("minecraft:redstone", 64),
+    ],
+    # Nivel 2: itens raros do Nether e sobrevivencia.
+    [
+        ("minecraft:netherite_ingot", 1), ("minecraft:enchanted_golden_apple", 16),
+        ("minecraft:totem_of_undying", 4), ("minecraft:ancient_debris", 16),
+        ("minecraft:netherite_scrap", 16), ("minecraft:gold_block", 32),
+    ],
+    # Nivel 3: mobilidade, Trial Chambers e combate.
+    [
+        ("minecraft:elytra", 1), ("minecraft:shulker_box", 16),
+        ("minecraft:trident", 1), ("minecraft:mace", 1),
+        ("minecraft:wind_charge", 64), ("minecraft:breeze_rod", 16),
+    ],
+    # Nivel 4: itens de estruturas e progressao avancada.
+    [
+        ("minecraft:beacon", 4), ("minecraft:dragon_egg", 1),
+        ("minecraft:nether_star", 16), ("minecraft:heavy_core", 4),
+        ("minecraft:heart_of_the_sea", 8), ("minecraft:ominous_trial_key", 16),
+    ],
+    # Nivel 5: equipamentos e blocos extremamente valiosos.
+    [
+        ("minecraft:enchanted_book", 1), ("minecraft:netherite_block", 16),
+        ("minecraft:diamond_block", 64), ("minecraft:netherite_sword", 1),
+        ("minecraft:netherite_pickaxe", 1), ("minecraft:netherite_chestplate", 1),
+    ],
 ]
 professions = [
     "armorer", "butcher", "cartographer", "cleric", "farmer", "fisherman",
@@ -105,7 +130,7 @@ for profession in professions:
 (BP / "README.txt").write_text(
     "DirtOPTrades BP — Minecraft Bedrock\n\n"
     "Ative este Behavior Pack nas configurações do mundo.\n"
-    "Cada villager oferece 3 trocas por nível: 1 terra por itens OP. "
+    "Cada villager oferece 6 trocas por nível: 1 terra por itens OP. "
     "As trocas ficam disponíveis sem esgotar.\n"
     "As ofertas são liberadas conforme o villager sobe de nível.\n"
     "O livro encantado usa enchant_with_levels (nível 80–120, tesouros habilitados); "
