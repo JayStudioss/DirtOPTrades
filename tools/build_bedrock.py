@@ -7,7 +7,9 @@ import uuid
 BP = pathlib.Path("DirtOPTrades_BP")
 RP = pathlib.Path("DirtOPTrades_RP")
 TRADING = BP / "trading" / "economy_trades"
+SCRIPTS = BP / "scripts"
 TRADING.mkdir(parents=True, exist_ok=True)
+SCRIPTS.mkdir(parents=True, exist_ok=True)
 RP.mkdir(parents=True, exist_ok=True)
 
 
@@ -15,7 +17,7 @@ def stable_uuid(name):
     return str(uuid.uuid5(uuid.NAMESPACE_DNS, "jaystudioss.dirtoptrades." + name))
 
 
-PACK_VERSION = [1, 0, 5]
+PACK_VERSION = [1, 0, 6]
 MIN_ENGINE_VERSION = [1, 21, 0]
 
 bp_manifest = {
@@ -32,6 +34,16 @@ bp_manifest = {
         "type": "data",
         "uuid": stable_uuid("bp.module"),
         "version": PACK_VERSION,
+    }, {
+        "type": "script",
+        "language": "javascript",
+        "uuid": stable_uuid("bp.script"),
+        "version": PACK_VERSION,
+        "entry": "scripts/main.js",
+    }],
+    "dependencies": [{
+        "module_name": "@minecraft/server",
+        "version": "1.17.0",
     }],
 }
 rp_manifest = {
@@ -52,6 +64,41 @@ rp_manifest = {
 }
 (BP / "manifest.json").write_text(json.dumps(bp_manifest, indent=2), encoding="utf-8")
 (RP / "manifest.json").write_text(json.dumps(rp_manifest, indent=2), encoding="utf-8")
+
+(SCRIPTS / "main.js").write_text("""import { world, system, EquipmentSlot } from "@minecraft/server";
+
+const EFFECTS = {
+  sword: { slot: EquipmentSlot.Mainhand, item: "minecraft:netherite_sword", effects: [["strength", 2]] },
+  pickaxe: { slot: EquipmentSlot.Mainhand, item: "minecraft:netherite_pickaxe", effects: [["haste", 3]] },
+  helmet: { slot: EquipmentSlot.Head, item: "minecraft:netherite_helmet", effects: [["water_breathing", 0], ["conduit_power", 0]] },
+  chestplate: { slot: EquipmentSlot.Chest, item: "minecraft:netherite_chestplate", effects: [["resistance", 1]] },
+  leggings: { slot: EquipmentSlot.Legs, item: "minecraft:netherite_leggings", effects: [["speed", 1]] },
+  boots: { slot: EquipmentSlot.Feet, item: "minecraft:netherite_boots", effects: [["slow_falling", 0], ["jump_boost", 1]] },
+};
+
+function equipped(player, slot, itemId) {
+  try {
+    const equipment = player.getComponent("minecraft:equippable");
+    const stack = equipment?.getEquipment(slot);
+    return stack?.typeId === itemId;
+  } catch {
+    return false;
+  }
+}
+
+system.runInterval(() => {
+  for (const player of world.getAllPlayers()) {
+    for (const gear of Object.values(EFFECTS)) {
+      if (!equipped(player, gear.slot, gear.item)) continue;
+      for (const [effect, amplifier] of gear.effects) {
+        try {
+          player.addEffect(effect, 50, { amplifier, showParticles: false });
+        } catch {}
+      }
+    }
+  }
+}, 20);
+""", encoding="utf-8")
 
 tier_trades = [
     # Nivel 1: recursos valiosos e materiais de construcao.
@@ -198,10 +245,10 @@ for profession in professions:
     "Cada villager oferece itens por níveis: 1 terra por item. "
     "As trocas ficam disponíveis sem esgotar e dão 10 XP ao villager. "
     "Os níveis seguintes exigem 10, 70, 150 e 250 XP acumulados. "
-    "Inclui livros de Fortuna III, Afiação V, Durabilidade III e Respiração III, "
-    "além de equipamentos de Netherite com encantamentos no máximo vanilla. "
-    "Fortuna X, Afiação XII, Durabilidade XIII e Respiração X não são possíveis "
-    "por trade tables vanilla: os níveis máximos são fixos no Bedrock. "
+    "Inclui equipamentos de Netherite com encantamentos vanilla e efeitos extras ao equipar: "
+    "força com espada, pressa com picareta, respiração aquática com capacete, resistência com peitoral, "
+    "velocidade com calças e queda lenta/salto com botas. Fortuna extra não é simulada; "
+    "os níveis de encantamento acima do máximo vanilla continuam indisponíveis. "
     "Teste com villagers novos: os que já tinham ofertas podem manter as trocas antigas. "
     "Em Bedrock 26.52 ou mais recente, metadata product_type=addon pode manter conquistas em addons externos. "
     "Mundos que ja tiveram conquistas desativadas podem precisar de um mundo novo; o jogo nao reativa isso automaticamente.\\n",
