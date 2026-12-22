@@ -15,7 +15,7 @@ def stable_uuid(name):
     return str(uuid.uuid5(uuid.NAMESPACE_DNS, "jaystudioss.dirtoptrades." + name))
 
 
-PACK_VERSION = [1, 0, 3]
+PACK_VERSION = [1, 0, 4]
 MIN_ENGINE_VERSION = [1, 21, 0]
 
 bp_manifest = {
@@ -59,32 +59,80 @@ tier_trades = [
         ("minecraft:diamond", 64), ("minecraft:emerald", 64),
         ("minecraft:gold_ingot", 64), ("minecraft:iron_block", 32),
         ("minecraft:lapis_lazuli", 64), ("minecraft:redstone", 64),
+        ("minecraft:experience_bottle", 64), ("minecraft:obsidian", 64),
     ],
     # Nivel 2: itens raros do Nether e sobrevivencia.
     [
-        ("minecraft:netherite_ingot", 1), ("minecraft:enchanted_golden_apple", 16),
-        ("minecraft:totem_of_undying", 4), ("minecraft:ancient_debris", 16),
-        ("minecraft:netherite_scrap", 16), ("minecraft:gold_block", 32),
+        ("minecraft:netherite_ingot", 4), ("minecraft:enchanted_golden_apple", 16),
+        ("minecraft:totem_of_undying", 8), ("minecraft:ancient_debris", 32),
+        ("minecraft:netherite_scrap", 32), ("minecraft:gold_block", 64),
+        ("minecraft:diamond_block", 16), ("minecraft:ender_pearl", 64),
     ],
     # Nivel 3: mobilidade, Trial Chambers e combate.
     [
         ("minecraft:elytra", 1), ("minecraft:shulker_box", 16),
         ("minecraft:trident", 1), ("minecraft:mace", 1),
-        ("minecraft:wind_charge", 64), ("minecraft:breeze_rod", 16),
+        ("minecraft:wind_charge", 64), ("minecraft:breeze_rod", 32),
+        ("minecraft: enchanted_book", 1), ("minecraft:ominous_trial_key", 16),
     ],
     # Nivel 4: itens de estruturas e progressao avancada.
     [
-        ("minecraft:beacon", 4), ("minecraft:dragon_egg", 1),
-        ("minecraft:nether_star", 16), ("minecraft:heavy_core", 4),
-        ("minecraft:heart_of_the_sea", 8), ("minecraft:ominous_trial_key", 16),
+        ("minecraft:beacon", 8), ("minecraft:dragon_egg", 1),
+        ("minecraft:nether_star", 32), ("minecraft:heavy_core", 8),
+        ("minecraft:heart_of_the_sea", 16), ("minecraft:ominous_bottle", 16),
+        ("minecraft:enchanted_golden_apple", 64), ("minecraft:totem_of_undying", 32),
     ],
-    # Nivel 5: equipamentos e blocos extremamente valiosos.
+    # Nivel 5: equipamentos de netherite com encantamentos especificos.
     [
-        ("minecraft:enchanted_book", 1), ("minecraft:netherite_block", 16),
-        ("minecraft:diamond_block", 64), ("minecraft:netherite_sword", 1),
-        ("minecraft:netherite_pickaxe", 1), ("minecraft:netherite_chestplate", 1),
+        ("minecraft:netherite_sword", 1), ("minecraft:netherite_pickaxe", 1),
+        ("minecraft:netherite_helmet", 1), ("minecraft:netherite_chestplate", 1),
+        ("minecraft:netherite_leggings", 1), ("minecraft:netherite_boots", 1),
+        ("minecraft:netherite_axe", 1), ("minecraft:bow", 1),
     ],
 ]
+# Encantamentos especificos no limite suportado pelo Bedrock vanilla.
+# O jogo nao permite ultrapassar os niveis maximos hard-coded.
+gear_enchants = {
+    "minecraft:netherite_sword": [
+        {"id": "sharpness", "level": 5}, {"id": "looting", "level": 3},
+        {"id": "fire_aspect", "level": 2}, {"id": "knockback", "level": 2},
+        {"id": "unbreaking", "level": 3}, {"id": "mending", "level": 1},
+    ],
+    "minecraft:netherite_pickaxe": [
+        {"id": "efficiency", "level": 5}, {"id": "fortune", "level": 3},
+        {"id": "unbreaking", "level": 3}, {"id": "mending", "level": 1},
+    ],
+    "minecraft:netherite_helmet": [
+        {"id": "protection", "level": 4}, {"id": "respiration", "level": 3},
+        {"id": "aqua_affinity", "level": 1}, {"id": "thorns", "level": 3},
+        {"id": "unbreaking", "level": 3}, {"id": "mending", "level": 1},
+    ],
+    "minecraft:netherite_chestplate": [
+        {"id": "protection", "level": 4}, {"id": "thorns", "level": 3},
+        {"id": "unbreaking", "level": 3}, {"id": "mending", "level": 1},
+    ],
+    "minecraft:netherite_leggings": [
+        {"id": "protection", "level": 4}, {"id": "swift_sneak", "level": 3},
+        {"id": "thorns", "level": 3}, {"id": "unbreaking", "level": 3},
+        {"id": "mending", "level": 1},
+    ],
+    "minecraft:netherite_boots": [
+        {"id": "protection", "level": 4}, {"id": "feather_falling", "level": 4},
+        {"id": "depth_strider", "level": 3}, {"id": "soul_speed", "level": 3},
+        {"id": "thorns", "level": 3}, {"id": "unbreaking", "level": 3},
+        {"id": "mending", "level": 1},
+    ],
+    "minecraft:netherite_axe": [
+        {"id": "sharpness", "level": 5}, {"id": "efficiency", "level": 5},
+        {"id": "fortune", "level": 3}, {"id": "unbreaking", "level": 3},
+        {"id": "mending", "level": 1},
+    ],
+    "minecraft:bow": [
+        {"id": "power", "level": 5}, {"id": "flame", "level": 1},
+        {"id": "punch", "level": 2}, {"id": "infinity", "level": 1},
+        {"id": "unbreaking", "level": 3},
+    ],
+}
 professions = [
     "armorer", "butcher", "cartographer", "cleric", "farmer", "fisherman",
     "fletcher", "leather_worker", "librarian", "shepherd", "tool_smith",
@@ -95,7 +143,12 @@ tier_xp = [0, 10, 70, 150, 250]
 
 def make_trade(item, count):
     given = {"item": item, "quantity": count}
-    if item == "minecraft:enchanted_book":
+    if item in gear_enchants:
+        given["functions"] = [{
+            "function": "specific_enchants",
+            "enchants": gear_enchants[item],
+        }]
+    elif item == "minecraft:enchanted_book":
         given["functions"] = [{
             "function": "enchant_with_levels",
             "treasure": True,
@@ -130,7 +183,7 @@ for profession in professions:
 (BP / "README.txt").write_text(
     "DirtOPTrades BP — Minecraft Bedrock\n\n"
     "Ative este Behavior Pack nas configurações do mundo.\n"
-    "Cada villager oferece 6 trocas por nível: 1 terra por itens OP. "
+    "Cada villager oferece 8 trocas por nível: 1 terra por itens OP. "
     "As trocas ficam disponíveis sem esgotar.\n"
     "As ofertas são liberadas conforme o villager sobe de nível.\n"
     "O livro encantado usa enchant_with_levels (nível 80–120, tesouros habilitados); "
