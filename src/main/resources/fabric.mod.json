@@ -4,15 +4,22 @@
   "version": "${version}",
   "name": "Dirt OP Trades",
   "description": "Adds overpowered villager trades that cost exactly one dirt block.",
-  "authors": ["JayStudioss"],
+  "authors": [
+    "JayStudioss"
+  ],
   "environment": "*",
   "entrypoints": {
-    "main": ["com.jaystudioss.dirtoptrades.DirtOPTrades"]
+    "main": [
+      "com.jaystudioss.dirtoptrades.DirtOPTrades"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.14.21",
     "minecraft": "1.20.1",
     "java": ">=17",
     "fabric-api": "*"
-  }
+  },
+  "mixins": [
+    "dirtoptrades.mixins.json"
+  ]
 }
