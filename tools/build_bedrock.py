@@ -15,7 +15,7 @@ def stable_uuid(name):
     return str(uuid.uuid5(uuid.NAMESPACE_DNS, "jaystudioss.dirtoptrades." + name))
 
 
-PACK_VERSION = [1, 0, 4]
+PACK_VERSION = [1, 0, 5]
 MIN_ENGINE_VERSION = [1, 21, 0]
 
 bp_manifest = {
@@ -88,6 +88,10 @@ tier_trades = [
         ("minecraft:netherite_helmet", 1), ("minecraft:netherite_chestplate", 1),
         ("minecraft:netherite_leggings", 1), ("minecraft:netherite_boots", 1),
         ("minecraft:netherite_axe", 1), ("minecraft:bow", 1),
+        ("minecraft:enchanted_book", 1, [{"id": "fortune", "level": 3}]),
+        ("minecraft:enchanted_book", 1, [{"id": "sharpness", "level": 5}]),
+        ("minecraft:enchanted_book", 1, [{"id": "unbreaking", "level": 3}]),
+        ("minecraft:enchanted_book", 1, [{"id": "respiration", "level": 3}]),
     ],
 ]
 # Encantamentos especificos no limite suportado pelo Bedrock vanilla.
@@ -141,9 +145,14 @@ professions = [
 tier_xp = [0, 10, 70, 150, 250]
 
 
-def make_trade(item, count):
+def make_trade(item, count, custom_enchants=None):
     given = {"item": item, "quantity": count}
-    if item in gear_enchants:
+    if custom_enchants:
+        given["functions"] = [{
+            "function": "specific_enchants",
+            "enchants": custom_enchants,
+        }]
+    elif item in gear_enchants:
         given["functions"] = [{
             "function": "specific_enchants",
             "enchants": gear_enchants[item],
@@ -158,7 +167,7 @@ def make_trade(item, count):
         "wants": [{"item": "minecraft:dirt", "quantity": 1}],
         "gives": [given],
         "max_uses": 999999,
-        "trader_exp": 0,
+        "trader_exp": 10,
         "reward_exp": False,
     }
 
@@ -166,7 +175,10 @@ def make_trade(item, count):
 for profession in professions:
     tiers = []
     for index, items in enumerate(tier_trades):
-        offers = [make_trade(item, count) for item, count in items]
+        offers = [
+            make_trade(offer[0], offer[1], offer[2] if len(offer) > 2 else None)
+            for offer in items
+        ]
         tiers.append({
             "total_exp_required": tier_xp[index],
             "groups": [{
