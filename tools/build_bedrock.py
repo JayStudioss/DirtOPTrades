@@ -20,6 +20,7 @@ MIN_ENGINE_VERSION = [1, 21, 0]
 
 bp_manifest = {
     "format_version": 2,
+    "metadata": {"product_type": "addon"},
     "header": {
         "name": "DirtOPTrades BP",
         "description": "Trocas super OP de villagers usando terra.",
@@ -35,6 +36,7 @@ bp_manifest = {
 }
 rp_manifest = {
     "format_version": 2,
+    "metadata": {"product_type": "addon"},
     "header": {
         "name": "DirtOPTrades RP",
         "description": "Resource Pack complementar do DirtOPTrades (sem recursos visuais próprios).",
@@ -109,7 +111,8 @@ for profession in professions:
     "O livro encantado usa enchant_with_levels (nível 80–120, tesouros habilitados); "
     "os encantamentos são aleatórios e isso não garante Fortuna X ou Durabilidade XII.\n"
     "Teste com villagers novos: os que já tinham ofertas podem manter as trocas antigas.\n"
-    "Behavior Packs externos desativam as conquistas oficiais do mundo.\n",
+    "Em Bedrock 26.52 ou mais recente, metadata product_type=addon pode manter conquistas em addons externos.\n"
+    "Mundos que ja tiveram conquistas desativadas podem precisar de um mundo novo; o jogo nao reativa isso automaticamente.\n",
     encoding="utf-8",
 )
 (RP / "README.txt").write_text(
