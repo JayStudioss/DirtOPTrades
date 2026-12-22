@@ -1,29 +1,50 @@
 #!/usr/bin/env python3
-"""Generate the DirtOPTrades Bedrock behavior pack."""
+"""Generate DirtOPTrades Bedrock behavior and resource pack folders."""
 import json
 import pathlib
 import uuid
 
-ROOT = pathlib.Path("DirtOPTrades_BP")
-TRADING = ROOT / "trading" / "economy_trades"
+BP = pathlib.Path("DirtOPTrades_BP")
+RP = pathlib.Path("DirtOPTrades_RP")
+TRADING = BP / "trading" / "economy_trades"
 TRADING.mkdir(parents=True, exist_ok=True)
+RP.mkdir(parents=True, exist_ok=True)
 
-manifest = {
+def stable_uuid(name):
+    return str(uuid.uuid5(uuid.NAMESPACE_DNS, "jaystudioss.dirtoptrades." + name))
+
+bp_manifest = {
     "format_version": 2,
     "header": {
-        "name": "DirtOPTrades",
+        "name": "DirtOPTrades BP",
         "description": "Trocas super OP de villagers usando terra.",
-        "uuid": str(uuid.uuid5(uuid.NAMESPACE_DNS, "jaystudioss.dirtoptrades.header")),
-        "version": [1, 0, 0],
+        "uuid": stable_uuid("bp.header"),
+        "version": [1, 0, 1],
         "min_engine_version": [1, 21, 0]
     },
     "modules": [{
         "type": "data",
-        "uuid": str(uuid.uuid5(uuid.NAMESPACE_DNS, "jaystudioss.dirtoptrades.module")),
-        "version": [1, 0, 0]
+        "uuid": stable_uuid("bp.module"),
+        "version": [1, 0, 1]
     }]
 }
-(ROOT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+rp_manifest = {
+    "format_version": 2,
+    "header": {
+        "name": "DirtOPTrades RP",
+        "description": "Resource Pack complementar do DirtOPTrades (sem recursos visuais próprios).",
+        "uuid": stable_uuid("rp.header"),
+        "version": [1, 0, 1],
+        "min_engine_version": [1, 21, 0]
+    },
+    "modules": [{
+        "type": "resources",
+        "uuid": stable_uuid("rp.module"),
+        "version": [1, 0, 1]
+    }]
+}
+(BP / "manifest.json").write_text(json.dumps(bp_manifest, indent=2), encoding="utf-8")
+(RP / "manifest.json").write_text(json.dumps(rp_manifest, indent=2), encoding="utf-8")
 
 tier_trades = [
     [("minecraft:diamond", 64), ("minecraft:emerald", 64), ("minecraft:gold_ingot", 64)],
@@ -65,14 +86,19 @@ for profession in professions:
         json.dumps({"tiers": tiers}, indent=2), encoding="utf-8"
     )
 
-(ROOT / "README.txt").write_text(
-    "DirtOPTrades — Minecraft Bedrock\n\n"
-    "Ative este Behavior Pack nas configurações do mundo.\n"
+(BP / "README.txt").write_text(
+    "DirtOPTrades BP — Minecraft Bedrock\\n\\n"
+    "Ative este Behavior Pack nas configurações do mundo.\\n"
     "Cada villager oferece trocas de 1 dirt por itens OP, desbloqueadas conforme "
-    "ele sobe de nível. As ofertas não acabam.\n"
+    "ele sobe de nível. As ofertas não acabam.\\n"
     "O livro encantado usa enchant_with_levels (nível 80–120, tesouros habilitados); "
-    "os encantamentos são aleatórios e isso não garante Fortuna X ou Durabilidade XII.\n"
-    "Teste com villagers novos: os que já tinham ofertas podem manter as trocas antigas.\n",
+    "os encantamentos são aleatórios e isso não garante Fortuna X ou Durabilidade XII.\\n"
+    "Teste com villagers novos: os que já tinham ofertas podem manter as trocas antigas.\\n",
     encoding="utf-8"
 )
-print(f"Generated {len(professions)} trade tables.")
+(RP / "README.txt").write_text(
+    "DirtOPTrades RP — pack complementar vazio.\\n"
+    "O addon não possui texturas ou modelos personalizados; as trocas funcionam pelo BP.\\n",
+    encoding="utf-8"
+)
+print(f"Generated BP with {len(professions)} trade tables and companion RP folder.")
